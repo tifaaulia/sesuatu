@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Meta dasar halaman -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scrapbook birthday collage untuk WAIS ROKI MUHAYYA.">
+  <title>Happy Birthday Wais Roki Muhayya</title>
+
+  <!-- Google Fonts aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Gaegu:wght@300;400;700&family=Inter:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+
+  <!-- Library animasi eksternal -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Stylesheet utama -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Layer partikel hati dan sparkle -->
+  <div id="heartParticles" aria-hidden="true"></div>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+  <div id="fireworksMount" aria-hidden="true"></div>
+
+  <!-- Letter Intro pembuka -->
+  <div id="letterIntro" class="letter-intro">
+    <div class="intro-glass">
+      <p class="intro-eyebrow">A letter for Mas Wais 💙</p>
+      <p class="intro-copy">Aku punya sesuatu untuk kamu...</p>
+
+      <div class="envelope-scene" id="envelopeScene" aria-hidden="true">
+        <div class="intro-letter">
+          <span>Happy Birthday</span>
+          <strong>Mas Wais</strong>
+        </div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-paper"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-heart">♡</div>
+        </div>
+      </div>
+
+      <button class="open-letter-btn" id="openLetterBtn" type="button">💌 Buka Surat</button>
+    </div>
+  </div>
+
+  <div id="mainWebsite" class="main-website" aria-hidden="true">
+  <!-- Dekorasi latar scrapbook -->
+  <div class="paper-noise" aria-hidden="true"></div>
+  <div class="floating-stickers" aria-hidden="true">
+    <span class="sticker sticker-heart">love</span>
+    <span class="sticker sticker-star">star</span>
+    <span class="sticker sticker-clover">clover</span>
+    <span class="sticker sticker-flower">bloom</span>
+  </div>
+
+  <!-- Kontrol musik lokal -->
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play birthday music">
+    <span class="music-icon">🎵</span>
+    <span class="music-label">Play Music</span>
+  </button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/monokrom.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Navigasi mini -->
+  <nav class="mini-nav" aria-label="Navigasi halaman">
+    <a href="#home">Home</a>
+    <a href="#card">Card</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#birthday-surprise">Surprise</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero section" id="home">
+    <div class="hero-bg-shape shape-one" data-speed="0.12"></div>
+    <div class="hero-bg-shape shape-two" data-speed="-0.08"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy" data-aos="fade-up">
+        <p class="eyebrow">June 25, 2003 • birthday scrapbook</p>
+        <h1 class="hero-title">
+          <span>HAPPY</span>
+          <span>BIRTHDAY</span>
+        </h1>
+        <h2 class="hero-name">WAIS ROKI MUHAYYA</h2>
+        <p class="subtitle">It's Your Special Day!</p>
+
+        <div class="age-badge hero-age" aria-live="polite">
+          <span id="ageNumber">0</span>
+          <small>years loved, grown, and celebrated</small>
+        </div>
+
+        <div class="countdown-wrap" aria-label="Countdown ulang tahun berikutnya">
+          <div class="countdown-card">
+            <strong id="days">00</strong>
+            <span>Days</span>
+          </div>
+          <div class="countdown-card">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+          </div>
+          <div class="countdown-card">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+          </div>
+          <div class="countdown-card">
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-btn" id="openCardBtn" type="button">Open Birthday Card</button>
+          <div class="celebrate-stack">
+            <p class="celebrate-hint">
+              <span>💙</span>
+              Mas Wais, coba pencet tombol "Celebrate", ada kejutan kecil buat kamu
+              <span>🎁✨</span>
+            </p>
+            <button class="ghost-btn" id="celebrateBtn" type="button">Celebrate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-collage hero-photo" data-aos="zoom-in" data-aos-delay="150">
+        <div class="tape tape-a"></div>
+        <div class="tape tape-b"></div>
+        <figure class="hero-polaroid">
+          <img src="assets/images/foto 3.png" alt="Foto Wais berdiri di jalan">
+          <figcaption>sweet birthday soul</figcaption>
+        </figure>
+        <div class="doodle doodle-love">♡</div>
+        <div class="doodle doodle-spark">✦</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Birthday Card -->
+  <section class="birthday-card-section section" id="card">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">a little letter</p>
+      <h2>Interactive Birthday Card</h2>
+    </div>
+
+    <div class="card-stage" data-aos="fade-up" data-aos-delay="100">
+      <div class="birthday-card" id="birthdayCard" role="button" tabindex="0" aria-label="Buka kartu ulang tahun">
+        <div class="card-front">
+          <span class="stamp">25 Jun</span>
+          <h3>For Mas Wais</h3>
+          <p>tap to open</p>
+          <div class="card-seal">♡</div>
+        </div>
+        <div class="card-inside">
+          <span class="card-love blink-love love-one">♡</span>
+          <span class="card-love blink-love love-two">♡</span>
+          <span class="card-love blink-love love-three">♡</span>
+          <p class="script-title">Happy Birthday, <span>Mas Wais</span></p>
+          <div class="love-letter" aria-label="Ucapan ulang tahun romantis">
+            <p class="letter-line" data-text="Hi sayangg, selamat merayakan hari berjuta amin, selamat mengamini beribu doa, dan selamat bertambah usia yaaaaa.">
+              <span class="typing-text"></span>
+            </p>
+            <p class="letter-line" data-text="Semoga segala kekhawatiran dan kecemasan akan masa depan segera reda ya, lebih luas lagi sabarnya untuk menghadapi Tifa yang lucu ini hehe..">
+              <span class="typing-text"></span>
+            </p>
+            <p class="letter-line" data-text="Semoga kamu selalu bahagia ya, kalau mau nangis juga gapapa sihh.">
+              <span class="typing-text"></span>
+            </p>
+            <p class="letter-line" data-text="Terakhir, untuk semua doa yang diberi nyawa, semoga dihadiahi amin yang ramai dan restu semesta agar kita berdua bisa ke Bogor bersama.">
+              <span class="typing-text"></span>
+            </p>
+            <p class="letter-line love-signature" data-text="I love you ganteng ❤️">
+              <span class="typing-text"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="card-back-hearts" aria-hidden="true">
+        <span>♡</span>
+        <span>♡</span>
+        <span>♡</span>
+        <span>♡</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memory Gallery -->
+  <section class="gallery-section section" id="gallery">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">scrapbook memories</p>
+      <h2>Memory Gallery</h2>
+    </div>
+
+    <div class="scrapbook-grid" id="galleryGrid">
+      <figure class="memory-item polaroid rotate-left tall" data-aos="fade-up" data-src="assets/images/foto 3.png">
+        <img src="assets/images/foto 3.png" alt="Foto Wais berdiri di jalan">
+        <figcaption>first day memory</figcaption>
+      </figure>
+      <figure class="memory-item sticker-frame rotate-right" data-aos="fade-up" data-aos-delay="80" data-src="assets/images/Foto 5.png">
+        <img src="assets/images/Foto 5.png" alt="Foto gelang kupu-kupu">
+        <figcaption>butterfly bracelet</figcaption>
+      </figure>
+      <figure class="memory-item polaroid rotate-right" data-aos="fade-up" data-aos-delay="160" data-src="assets/images/Foto 2.png">
+        <img src="assets/images/Foto 2.png" alt="Foto lucu dengan jepitan rambut">
+        <figcaption>cute little moment</figcaption>
+      </figure>
+      <div class="memory-note" data-aos="fade-up" data-aos-delay="240">
+        <span>✧</span>
+        <p>you're the reason why i'm smiling again</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Birthday Surprise -->
+  <section class="birthday-surprise-section section" id="birthday-surprise">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">A little gift for Mas Wais</p>
+      <h2>Birthday Surprise 🎉</h2>
+    </div>
+
+    <div class="surprise-stage" data-aos="zoom-in" data-aos-delay="120">
+      <div class="surprise-decor decor-heart">❤️</div>
+      <div class="surprise-decor decor-sparkle">✨</div>
+      <div class="surprise-decor decor-star">⭐</div>
+      <div class="surprise-decor decor-doodle">♡</div>
+      <div class="surprise-decor decor-confetti">✦</div>
+
+      <button class="cat-button" id="birthdayCatBtn" type="button" aria-label="Buka birthday surprise">
+        <span class="cat-glow"></span>
+        <img src="assets/images/birthday-cat.png" alt="Kucing ulang tahun untuk Mas Wais">
+      </button>
+
+      <p class="surprise-message">Ciee tambah tua, jangan lupa senyum yaaa masss💙</p>
+      <p class="surprise-toast" id="surpriseToast" aria-live="polite">🎉 Happy Birthday Mas Wais! 🎉</p>
+    </div>
+  </section>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">×</button>
+    <img id="lightboxImage" src="" alt="Preview foto">
+  </div>
+  </div>
+
+  <!-- Library JavaScript eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/dist/index.umd.js"></script>
+
+  <!-- Script utama -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
